@@ -85,14 +85,16 @@ class SingleLinkedListTest {
         }
     }
 
+    @Test
     fun `indexOf works`() {
         list.add(10)
         list.add(20)
         list.add(30)
 
-        assertEquals(2, list.indexOf(20))
+        assertEquals(1, list.indexOf(20))
     }
 
+    @Test
     fun `set works`() {
         list.add(10)
         list.add(20)
@@ -100,5 +102,40 @@ class SingleLinkedListTest {
 
         list[2] = 5
         assertEquals(5, list[2])
+    }
+
+    @Test
+    fun `addFirst to empty list`() {
+        list.addFirst(67)
+
+        assertEquals(1, list.size)
+        assertEquals(67, list[0])
+    }
+
+    @Test
+    fun `remove first element`() {
+
+        list.add(10)
+        list.add(20)
+        list.add(30)
+
+        assertTrue(list.remove(10))
+        assertEquals(2, list.size)
+        assertEquals(20, list[0])
+        assertEquals(30, list[1])
+    }
+
+    @Test
+    fun `iterator works with for-each`() {
+        list.add(10)
+        list.add(20)
+        list.add(30)
+        val result = mutableListOf<Int>()
+
+        for (i in list) {
+            result.add(i)
+        }
+
+        assertEquals(listOf(10, 20, 30), result)
     }
 }
